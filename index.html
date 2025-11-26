@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parqueadero Mi Parque</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2a2a2a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header img {
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #bdbdbd;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #2a2a2a;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .factura {
+            background: #e9e9e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGFya2luZ3xlbnwwfHwwfHx8MA%3D%3D" 
+             alt="Parqueadero">
+
+        <h2>Parqueadero la sexta</h2>
+
+        <p>Propietario: <strong>Santiago Rozo Florez</strong></p>
+        <p>Contacto: <strong>3224335727</strong></p>
+    </header>
+
+    <div class="container">
+        <h3>Calcular Tarifas</h3>
+
+        <label>Tipo de vehículo:</label>
+        <select id="vehiculo">
+            <option value="30">Motocicleta - $30/min</option>
+            <option value="65">Vehículo - $65/min</option>
+            <option value="90">Camión - $90/min</option>
+        </select>
+
+        <label>Fecha y hora de entrada:</label>
+        <input type="datetime-local" id="entrada">
+
+        <label>Fecha y hora de salida:</label>
+        <input type="datetime-local" id="salida">
+
+        <button onclick="calcular()">Calcular Pago</button>
+
+        <div class="factura" id="factura">
+            <h4>Factura del Parqueadero</h4>
+            <p id="detalle"></p>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            let valorMinuto = parseInt(document.getElementById("vehiculo").value);
+            let entrada = document.getElementById("entrada").value;
+            let salida = document.getElementById("salida").value;
+
+            if (!entrada || !salida) {
+                alert("Por favor ingrese la hora de entrada y salida.");
+                return;
+            }
+
+            let fechaEntrada = new Date(entrada);
+            let fechaSalida = new Date(salida);
+
+            if (fechaSalida <= fechaEntrada) {
+                alert("La fecha y hora de salida debe ser después de la entrada.");
+                return;
+            }
+
+            // Calcular minutos totales
+            let diferenciaMs = fechaSalida - fechaEntrada;
+            let minutos = Math.floor(diferenciaMs / 1000 / 60);
+
+            let total = minutos * valorMinuto;
+
+            document.getElementById("detalle").innerHTML =
+                `<strong>Entrada:</strong> ${fechaEntrada.toLocaleString()} <br>
+                 <strong>Salida:</strong> ${fechaSalida.toLocaleString()} <br>
+                 <strong>Tiempo total:</strong> ${minutos} minutos <br>
+                 <strong>Valor por minuto:</strong> $${valorMinuto} <br>
+                 <strong>Total a pagar:</strong> $${total}`;
+
+            document.getElementById("factura").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
+
